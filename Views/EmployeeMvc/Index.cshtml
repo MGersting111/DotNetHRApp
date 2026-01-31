@@ -1,0 +1,21 @@
+@using HRApp.Models
+
+@model IEnumerable<HRApp.Models.Employee>
+
+<h1>Mitarbeiter Liste</h1>
+
+<table class="table">
+    <thead>
+        <tr><th>Name</th><th>Aktionen</th></tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model) {
+        <tr>
+            <td>@item.Firstname  @item.Lastname</td>
+            <td>
+                <a asp-action="Details" asp-route-id="@item.EmpId">Ansehen</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
